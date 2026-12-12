@@ -211,7 +211,7 @@ export default function HomePage() {
           {/* Stay Cards Grid */}
           <div className="page-Home__cards-grid">
             {stayCards.map((stay, index) => (
-              <div key={index} className="page-Home__stay-card" onClick={() => {}}>
+              <a key={index} href="/listing" className="page-Home__stay-card">
                 <div className="page-Home__card-image-wrapper">
                   <div className="page-Home__card-image"></div>
                   <button
@@ -239,7 +239,7 @@ export default function HomePage() {
                   <span className="page-Home__card-dates">{stay.dates}</span>
                   <span className="page-Home__card-price"><strong>{stay.price}</strong> night</span>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         </div>

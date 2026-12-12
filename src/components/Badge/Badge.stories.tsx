@@ -1,4 +1,4 @@
-/* @ds-generated f00b19f5a71f5e2b — `pnpm ds:gen` 이 만든 파일입니다.
+/* @ds-generated 9229da25e8c866a7 — `pnpm ds:gen` 이 만든 파일입니다.
    Figma: Badge (0:5200)
    직접 고치면 다음 생성 때 충돌로 보고되고 덮어쓰지 않습니다. */
 import type { Meta, StoryObj } from "@storybook/react";
@@ -6,7 +6,7 @@ import { expect, within } from "@storybook/test";
 import { Badge } from "./Badge";
 
 const FIGMA_URL =
-  "https://www.figma.com/design/SAMPLEKEY123/?node-id=0-5200";
+  "https://www.figma.com/design/suQn6vcaIGs3QPz8bHV54U/?node-id=0-5200";
 
 const meta = {
   title: "Components/Badge",

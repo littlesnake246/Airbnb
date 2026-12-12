@@ -13,11 +13,13 @@
   ],
   "counts": {
     "primitive": 8,
-    "layout": 43
+    "layout": 43,
+    "semantic": 16
   },
   "bySource": {
     "declared": 32,
-    "synthesized": 19
+    "synthesized": 19,
+    "human": 16
   },
   "reviewThreshold": 0.6,
   "review": [
@@ -239,24 +241,7 @@
     }
   ],
   "studentPalette": true,
-  "missingRoles": [
-    "bg",
-    "surface",
-    "surface-raised",
-    "border",
-    "border-strong",
-    "text",
-    "text-secondary",
-    "text-disabled",
-    "primary",
-    "primary-hover",
-    "primary-active",
-    "on-primary",
-    "danger",
-    "success",
-    "warning",
-    "info"
-  ],
+  "missingRoles": [],
   "figma": {
     "fileKey": "suQn6vcaIGs3QPz8bHV54U",
     "importedAt": "2026-12-10T15:51:29.139Z",
@@ -1139,6 +1124,246 @@
         "en": "Figma text style \"Body Copy/14pt Regular\""
       },
       "typeScale": "body-copy-14pt-regular"
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "bg",
+      "cssVar": "--color-bg",
+      "value": "var(--color-shade-01)",
+      "hex": "#FFFFFF",
+      "ref": "shade-01",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "surface",
+      "cssVar": "--color-surface",
+      "value": "var(--color-neutral-02)",
+      "hex": "#EBEBEB",
+      "ref": "neutral-02",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "surface-raised",
+      "cssVar": "--color-surface-raised",
+      "value": "var(--color-neutral-03)",
+      "hex": "#DDDDDD",
+      "ref": "neutral-03",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "border",
+      "cssVar": "--color-border",
+      "value": "var(--color-neutral-04)",
+      "hex": "#D3D3D3",
+      "ref": "neutral-04",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "border-strong",
+      "cssVar": "--color-border-strong",
+      "value": "var(--color-neutral-07)",
+      "hex": "#717171",
+      "ref": "neutral-07",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "text",
+      "cssVar": "--color-text",
+      "value": "var(--color-shade-02)",
+      "hex": "#222222",
+      "ref": "shade-02",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "text-secondary",
+      "cssVar": "--color-text-secondary",
+      "value": "var(--color-neutral-07)",
+      "hex": "#717171",
+      "ref": "neutral-07",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "text-disabled",
+      "cssVar": "--color-text-disabled",
+      "value": "var(--color-neutral-04)",
+      "hex": "#D3D3D3",
+      "ref": "neutral-04",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "primary",
+      "cssVar": "--color-primary",
+      "value": "var(--color-primary-02)",
+      "hex": "#FF385C",
+      "ref": "primary-02",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "primary-hover",
+      "cssVar": "--color-primary-hover",
+      "value": "var(--color-primary-02)",
+      "hex": "#FF385C",
+      "ref": "primary-02",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "primary-active",
+      "cssVar": "--color-primary-active",
+      "value": "var(--color-primary-02)",
+      "hex": "#FF385C",
+      "ref": "primary-02",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "on-primary",
+      "cssVar": "--color-on-primary",
+      "value": "var(--color-shade-01)",
+      "hex": "#FFFFFF",
+      "ref": "shade-01",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "danger",
+      "cssVar": "--color-danger",
+      "value": "var(--color-shade-02)",
+      "hex": "#222222",
+      "ref": "shade-02",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "success",
+      "cssVar": "--color-success",
+      "value": "var(--color-neutral-08)",
+      "hex": "#5E5E5E",
+      "ref": "neutral-08",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "warning",
+      "cssVar": "--color-warning",
+      "value": "var(--color-neutral-07)",
+      "hex": "#717171",
+      "ref": "neutral-07",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "info",
+      "cssVar": "--color-info",
+      "value": "var(--color-neutral-07)",
+      "hex": "#717171",
+      "ref": "neutral-07",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
     }
   ]
 }

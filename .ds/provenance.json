@@ -1,7 +1,7 @@
 {
   "level": "L2a",
-  "sourceHash": "790cca4686a71126",
-  "generatedAt": "2026-12-02T12:33:07.504Z",
+  "sourceHash": "a18b4248fc08fbd0",
+  "generatedAt": "2026-12-12T08:48:47.206Z",
   "ownership": {
     "tokenValue": "figma",
     "tokenName": "figma",
@@ -76,6 +76,12 @@
       "reason": "기본 layout 보충"
     },
     {
+      "name": "sans",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
       "name": "body-2",
       "layer": "layout",
       "confidence": 0.3,
@@ -112,61 +118,50 @@
       "reason": "기본 layout 보충"
     },
     {
-      "name": "type-body-copy-12pt-regular",
+      "name": "tight",
       "layer": "layout",
-      "confidence": 0.5,
-      "reason": "텍스트 스타일 \"Body Copy/12pt Regular\" 의 줄높이 단위를 알 수 없어 줄높이는 넣지 않았습니다(퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다.)."
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
     },
     {
-      "name": "type-body-copy-18pt-semibold",
+      "name": "normal",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "type-body-copy-13pt-semibold",
       "layer": "layout",
       "confidence": 0.5,
-      "reason": "텍스트 스타일 \"Body Copy/18pt Semibold\" 의 줄높이 단위를 알 수 없어 줄높이는 넣지 않았습니다(퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다.)."
+      "reason": "텍스트 스타일 \"Body Copy/13pt Semibold\" 의 줄높이 단위를 알 수 없어 줄높이는 넣지 않았습니다(퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다.)."
+    },
+    {
+      "name": "type-body-copy-13pt-regular",
+      "layer": "layout",
+      "confidence": 0.5,
+      "reason": "텍스트 스타일 \"Body Copy/13pt Regular\" 의 줄높이 단위를 알 수 없어 줄높이는 넣지 않았습니다(퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다.)."
+    },
+    {
+      "name": "type-body-copy-14pt-semibold",
+      "layer": "layout",
+      "confidence": 0.5,
+      "reason": "텍스트 스타일 \"Body Copy/14pt Semibold\" 의 줄높이 단위를 알 수 없어 줄높이는 넣지 않았습니다(퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다.)."
+    },
+    {
+      "name": "type-body-copy-12pt-semibold",
+      "layer": "layout",
+      "confidence": 0.5,
+      "reason": "텍스트 스타일 \"Body Copy/12pt Semibold\" 의 줄높이 단위를 알 수 없어 줄높이는 넣지 않았습니다(퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다.)."
     },
     {
       "name": "type-body-copy-14pt-regular",
       "layer": "layout",
       "confidence": 0.5,
       "reason": "텍스트 스타일 \"Body Copy/14pt Regular\" 의 줄높이 단위를 알 수 없어 줄높이는 넣지 않았습니다(퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다.)."
-    },
-    {
-      "name": "type-body-copy-16pt-regular-underlined",
-      "layer": "layout",
-      "confidence": 0.5,
-      "reason": "텍스트 스타일 \"Body Copy/16pt Regular Underlined\" 의 줄높이 단위를 알 수 없어 줄높이는 넣지 않았습니다(퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다.)."
-    },
-    {
-      "name": "type-body-copy-16pt-semibold",
-      "layer": "layout",
-      "confidence": 0.5,
-      "reason": "텍스트 스타일 \"Body Copy/16pt Semibold\" 의 줄높이 단위를 알 수 없어 줄높이는 넣지 않았습니다(퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다.)."
-    },
-    {
-      "name": "type-body-copy-16pt-regular",
-      "layer": "layout",
-      "confidence": 0.5,
-      "reason": "텍스트 스타일 \"Body Copy/16pt Regular\" 의 줄높이 단위를 알 수 없어 줄높이는 넣지 않았습니다(퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다.)."
-    },
-    {
-      "name": "type-header-22pt-semibold",
-      "layer": "layout",
-      "confidence": 0.5,
-      "reason": "텍스트 스타일 \"Header/22pt Semibold\" 의 줄높이 단위를 알 수 없어 줄높이는 넣지 않았습니다(퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다.)."
-    },
-    {
-      "name": "type-mirco-text-10pt-semibold",
-      "layer": "layout",
-      "confidence": 0.5,
-      "reason": "텍스트 스타일 \"Mirco Text/10pt Semibold\" 의 줄높이 단위를 알 수 없어 줄높이는 넣지 않았습니다(퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다.)."
     }
   ],
   "tokens": {
-    "COLOR:shade-01": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 Figma의 정확한 원시 색"
-    },
-    "COLOR:neutral-03": {
+    "COLOR:shade-02": {
       "source": "declared",
       "confidence": 1,
       "reason": "학생 Figma의 정확한 원시 색"
@@ -176,67 +171,7 @@
       "confidence": 1,
       "reason": "학생 Figma의 정확한 원시 색"
     },
-    "COLOR:shade-02": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 Figma의 정확한 원시 색"
-    },
-    "COLOR:shade-02-5": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 Figma의 정확한 원시 색"
-    },
-    "COLOR:shade-02-30": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 Figma의 정확한 원시 색"
-    },
-    "COLOR:discounts": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 Figma의 정확한 원시 색"
-    },
-    "COLOR:link": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 Figma의 정확한 원시 색"
-    },
-    "COLOR:accent-02": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 Figma의 정확한 원시 색"
-    },
-    "COLOR:accent-01": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 Figma의 정확한 원시 색"
-    },
-    "COLOR:error-01": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 Figma의 정확한 원시 색"
-    },
-    "COLOR:error-02": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 Figma의 정확한 원시 색"
-    },
-    "COLOR:primary-01": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 Figma의 정확한 원시 색"
-    },
-    "COLOR:primary-02": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 Figma의 정확한 원시 색"
-    },
-    "COLOR:neutral-05": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 Figma의 정확한 원시 색"
-    },
-    "COLOR:neutral-06": {
+    "COLOR:neutral-02": {
       "source": "declared",
       "confidence": 1,
       "reason": "학생 Figma의 정확한 원시 색"
@@ -246,12 +181,17 @@
       "confidence": 1,
       "reason": "학생 Figma의 정확한 원시 색"
     },
-    "COLOR:neutral-01": {
+    "COLOR:primary-02": {
       "source": "declared",
       "confidence": 1,
       "reason": "학생 Figma의 정확한 원시 색"
     },
-    "COLOR:neutral-02": {
+    "COLOR:shade-01": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:neutral-03": {
       "source": "declared",
       "confidence": 1,
       "reason": "학생 Figma의 정확한 원시 색"
@@ -277,16 +217,6 @@
       "reason": "기존/가져온 비색상 layout 값"
     },
     "BORDER_WIDTH:thin": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "기존/가져온 비색상 layout 값"
-    },
-    "SHADOW:elevation-03": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "기존/가져온 비색상 layout 값"
-    },
-    "GRADIENT:card-1": {
       "source": "declared",
       "confidence": 1,
       "reason": "기존/가져온 비색상 layout 값"
@@ -342,9 +272,9 @@
       "reason": "기본 layout 보충"
     },
     "FONT_FAMILY:sans": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 승인 글자 선택: Body Copy/12pt Regular / Main font for all parts and pages, replacing system-ui fallback"
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
     },
     "FONT_SIZE:body-2": {
       "source": "synthesized",
@@ -377,54 +307,94 @@
       "reason": "기본 layout 보충"
     },
     "LINE_HEIGHT:tight": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 승인 글자 선택: Body Copy/18pt Semibold / Student confirmed line-height 100 means 100%"
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
     },
     "LINE_HEIGHT:normal": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "학생 승인 글자 선택: Body Copy/12pt Regular / Student confirmed line-height 100 means 100%"
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
     },
-    "FONT_SIZE:type-body-copy-12pt-regular": {
+    "FONT_SIZE:type-body-copy-13pt-semibold": {
       "source": "declared",
       "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/12pt Regular\""
+      "reason": "Figma 텍스트 스타일 \"Body Copy/13pt Semibold\""
     },
-    "FONT_WEIGHT:type-body-copy-12pt-regular": {
+    "FONT_WEIGHT:type-body-copy-13pt-semibold": {
       "source": "declared",
       "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/12pt Regular\""
+      "reason": "Figma 텍스트 스타일 \"Body Copy/13pt Semibold\""
     },
-    "FONT_FAMILY:type-body-copy-12pt-regular": {
+    "FONT_FAMILY:type-body-copy-13pt-semibold": {
       "source": "declared",
       "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/12pt Regular\""
+      "reason": "Figma 텍스트 스타일 \"Body Copy/13pt Semibold\""
     },
-    "LETTER_SPACING:type-body-copy-12pt-regular": {
+    "LETTER_SPACING:type-body-copy-13pt-semibold": {
       "source": "declared",
       "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/12pt Regular\""
+      "reason": "Figma 텍스트 스타일 \"Body Copy/13pt Semibold\""
     },
-    "FONT_SIZE:type-body-copy-18pt-semibold": {
+    "FONT_SIZE:type-body-copy-13pt-regular": {
       "source": "declared",
       "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/18pt Semibold\""
+      "reason": "Figma 텍스트 스타일 \"Body Copy/13pt Regular\""
     },
-    "FONT_WEIGHT:type-body-copy-18pt-semibold": {
+    "FONT_WEIGHT:type-body-copy-13pt-regular": {
       "source": "declared",
       "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/18pt Semibold\""
+      "reason": "Figma 텍스트 스타일 \"Body Copy/13pt Regular\""
     },
-    "FONT_FAMILY:type-body-copy-18pt-semibold": {
+    "FONT_FAMILY:type-body-copy-13pt-regular": {
       "source": "declared",
       "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/18pt Semibold\""
+      "reason": "Figma 텍스트 스타일 \"Body Copy/13pt Regular\""
     },
-    "LETTER_SPACING:type-body-copy-18pt-semibold": {
+    "LETTER_SPACING:type-body-copy-13pt-regular": {
       "source": "declared",
       "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/18pt Semibold\""
+      "reason": "Figma 텍스트 스타일 \"Body Copy/13pt Regular\""
+    },
+    "FONT_SIZE:type-body-copy-14pt-semibold": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "Figma 텍스트 스타일 \"Body Copy/14pt Semibold\""
+    },
+    "FONT_WEIGHT:type-body-copy-14pt-semibold": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "Figma 텍스트 스타일 \"Body Copy/14pt Semibold\""
+    },
+    "FONT_FAMILY:type-body-copy-14pt-semibold": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "Figma 텍스트 스타일 \"Body Copy/14pt Semibold\""
+    },
+    "LETTER_SPACING:type-body-copy-14pt-semibold": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "Figma 텍스트 스타일 \"Body Copy/14pt Semibold\""
+    },
+    "FONT_SIZE:type-body-copy-12pt-semibold": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "Figma 텍스트 스타일 \"Body Copy/12pt Semibold\""
+    },
+    "FONT_WEIGHT:type-body-copy-12pt-semibold": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "Figma 텍스트 스타일 \"Body Copy/12pt Semibold\""
+    },
+    "FONT_FAMILY:type-body-copy-12pt-semibold": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "Figma 텍스트 스타일 \"Body Copy/12pt Semibold\""
+    },
+    "LETTER_SPACING:type-body-copy-12pt-semibold": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "Figma 텍스트 스타일 \"Body Copy/12pt Semibold\""
     },
     "FONT_SIZE:type-body-copy-14pt-regular": {
       "source": "declared",
@@ -445,106 +415,6 @@
       "source": "declared",
       "confidence": 1,
       "reason": "Figma 텍스트 스타일 \"Body Copy/14pt Regular\""
-    },
-    "FONT_SIZE:type-body-copy-16pt-regular-underlined": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/16pt Regular Underlined\""
-    },
-    "FONT_WEIGHT:type-body-copy-16pt-regular-underlined": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/16pt Regular Underlined\""
-    },
-    "FONT_FAMILY:type-body-copy-16pt-regular-underlined": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/16pt Regular Underlined\""
-    },
-    "LETTER_SPACING:type-body-copy-16pt-regular-underlined": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/16pt Regular Underlined\""
-    },
-    "FONT_SIZE:type-body-copy-16pt-semibold": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/16pt Semibold\""
-    },
-    "FONT_WEIGHT:type-body-copy-16pt-semibold": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/16pt Semibold\""
-    },
-    "FONT_FAMILY:type-body-copy-16pt-semibold": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/16pt Semibold\""
-    },
-    "LETTER_SPACING:type-body-copy-16pt-semibold": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/16pt Semibold\""
-    },
-    "FONT_SIZE:type-body-copy-16pt-regular": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/16pt Regular\""
-    },
-    "FONT_WEIGHT:type-body-copy-16pt-regular": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/16pt Regular\""
-    },
-    "FONT_FAMILY:type-body-copy-16pt-regular": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/16pt Regular\""
-    },
-    "LETTER_SPACING:type-body-copy-16pt-regular": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Body Copy/16pt Regular\""
-    },
-    "FONT_SIZE:type-header-22pt-semibold": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Header/22pt Semibold\""
-    },
-    "FONT_WEIGHT:type-header-22pt-semibold": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Header/22pt Semibold\""
-    },
-    "FONT_FAMILY:type-header-22pt-semibold": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Header/22pt Semibold\""
-    },
-    "LETTER_SPACING:type-header-22pt-semibold": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Header/22pt Semibold\""
-    },
-    "FONT_SIZE:type-mirco-text-10pt-semibold": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Mirco Text/10pt Semibold\""
-    },
-    "FONT_WEIGHT:type-mirco-text-10pt-semibold": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Mirco Text/10pt Semibold\""
-    },
-    "FONT_FAMILY:type-mirco-text-10pt-semibold": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Mirco Text/10pt Semibold\""
-    },
-    "LETTER_SPACING:type-mirco-text-10pt-semibold": {
-      "source": "declared",
-      "confidence": 1,
-      "reason": "Figma 텍스트 스타일 \"Mirco Text/10pt Semibold\""
     },
     "COLOR:bg": {
       "source": "human",
