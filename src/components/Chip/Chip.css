@@ -11,7 +11,7 @@
   background: var(--color-bg);
   font-family: var(--font-sans);
   font-size: var(--text-body-2);
-  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
   line-height: 1;
   color: var(--color-text);
   cursor: pointer;
@@ -25,7 +25,7 @@
 .ds-chip--compact {
   height: calc(var(--spacing) * 7);
   padding: 0 calc(var(--spacing) * 3);
-  font-size: var(--text-type-body-copy-12pt-regular);
+  font-size: var(--text-type-body-copy-13pt-regular);
 }
 
 /* ── Hover state ── */

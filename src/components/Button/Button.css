@@ -8,7 +8,7 @@
   border: var(--border-width-thin) solid transparent;
   border-radius: var(--radius-md);
   font-family: var(--font-sans);
-  font-size: var(--text-type-body-copy-18pt-semibold, 18px);
+  font-size: var(--text-title);
   font-weight: 590;
   line-height: 1;
   text-decoration: none;
@@ -75,23 +75,23 @@
 }
 
 .ds-button--link:hover:not(:disabled):not([data-loading="true"]) {
-  color: var(--color-link);
+  color: var(--color-info);
 }
 
 .ds-button--link:active:not(:disabled):not([data-loading="true"]) {
-  color: var(--color-accent-02);
+  color: var(--color-primary);
 }
 
 /* ── Sizes ── */
 .ds-button--default {
   min-height: 47px;
-  font-size: var(--text-type-body-copy-18pt-semibold, 18px);
+  font-size: var(--text-title);
 }
 
 .ds-button--small {
   min-height: 40px;
   padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
-  font-size: var(--text-type-body-copy-12pt-regular, 12px);
+  font-size: var(--text-type-body-copy-13pt-regular);
   font-weight: 590;
 }
 

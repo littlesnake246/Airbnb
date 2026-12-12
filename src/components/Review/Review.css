@@ -38,7 +38,7 @@
 
 .ds-review__name {
   font-size: var(--text-body-1);
-  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
   color: var(--color-text);
 }
 
@@ -72,7 +72,7 @@
 /* ── Title ── */
 .ds-review__title {
   font-size: var(--text-body-1);
-  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
   color: var(--color-text);
   margin: 0 0 calc(var(--spacing) * 1);
 }

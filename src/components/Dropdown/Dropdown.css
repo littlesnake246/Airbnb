@@ -98,7 +98,7 @@
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-bg);
-  box-shadow: 0 4px 18px rgb(0 0 0 / 17%);
+  box-shadow: var(--shadow-md);
   list-style: none;
 }
 

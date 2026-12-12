@@ -59,7 +59,7 @@
 /* ── Selected state (color applies to both variants) ── */
 .ds-tabs__tab[aria-selected="true"] {
   color: var(--color-text);
-  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
 }
 
 /* ── Line variant: underline indicator ── */
@@ -98,7 +98,7 @@
 
 .ds-tabs--pill .ds-tabs__tab[aria-selected="true"] {
   background: var(--color-bg);
-  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
 }
 
 /* ── Tab panel ── */
@@ -117,5 +117,5 @@
 /* ── Size variants ── */
 .ds-tabs--sm .ds-tabs__tab {
   padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
-  font-size: var(--text-type-body-copy-12pt-regular);
+  font-size: var(--text-type-body-copy-13pt-regular);
 }

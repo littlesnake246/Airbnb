@@ -43,7 +43,7 @@
   color: var(--color-text);
   text-decoration: none;
   font-size: var(--text-title);
-  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
 }
 
 .ds-navigation__logo img,
@@ -67,7 +67,7 @@
   padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
   border-radius: var(--radius-full);
   font-size: var(--text-body-2);
-  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
   color: var(--color-text);
   text-decoration: none;
   transition:
@@ -103,7 +103,7 @@
   background: var(--color-surface);
   font-family: var(--font-sans);
   font-size: var(--text-body-2);
-  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
   color: var(--color-text);
   cursor: pointer;
   transition: background var(--duration-fast) var(--ease-standard);

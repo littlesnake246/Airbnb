@@ -89,7 +89,7 @@
   color: inherit;
   font: inherit;
   font-size: var(--text-body-1);
-  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
   text-align: start;
   cursor: pointer;
 }
@@ -125,7 +125,7 @@
 /* ── Title and label typography ── */
 .ds-tile__title {
   font-size: var(--text-body-1);
-  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
   color: var(--color-text);
 }
 
