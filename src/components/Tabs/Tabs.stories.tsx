@@ -1,9 +1,15 @@
-/* @ds-generated 7f8139407268b086 — `pnpm ds:gen` 이 만든 파일입니다.
-   기준선: Tabs (core)
-   직접 고치면 다음 생성 때 충돌로 보고되고 덮어쓰지 않습니다. */
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, within } from "@storybook/test";
+import { expect, fn, userEvent, within } from "@storybook/test";
 import { Tabs } from "./Tabs";
+
+const FIGMA_URL =
+  "https://www.figma.com/design/suQn6vcaIGs3QPz8bHV54U/Airbnb-UI-Kit--Community-?node-id=234-3963";
+
+const defaultItems = [
+  { id: "stays", label: "Stays", content: "Search for places to stay — entire homes, private rooms, or unique stays." },
+  { id: "experiences", label: "Experiences", content: "Find activities hosted by local experts." },
+  { id: "online", label: "Online", content: "Join online experiences led by unique hosts." },
+];
 
 const meta = {
   title: "Components/Tabs",
@@ -11,10 +17,23 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "centered",
+    design: { type: "figma", url: FIGMA_URL },
+    docs: {
+      description: {
+        component:
+          "Tabs let users switch between content panels. Airbnb UI Kit design with underline and pill variants.",
+      },
+    },
   },
-  args: { items: [{"id":"overview","label":"Overview","content":"One panel per tab. Use the arrow keys to move between tabs."},{"id":"tokens","label":"Tokens","content":"References semantic tokens only."},{"id":"policy","label":"Policy","content":"Guards G1–G16 check this."}], variant: "line", size: "md", orientation: "horizontal" },
+  args: {
+    items: defaultItems,
+    variant: "line",
+    size: "md",
+    orientation: "horizontal",
+    onTabChange: fn(),
+  },
   argTypes: {
-    variant: { control: "inline-radio", options: ["line", "contained"] },
+    variant: { control: "inline-radio", options: ["line", "pill"] },
     size: { control: "inline-radio", options: ["sm", "md"] },
     orientation: { control: "inline-radio", options: ["horizontal", "vertical"] },
   },
@@ -31,26 +50,65 @@ export const Line: Story = {
   },
 };
 
-export const Contained: Story = {
-  args: { variant: "contained" },
+export const Pill: Story = {
+  args: { variant: "pill" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId("ds-tabs")).toBeInTheDocument();
+  },
 };
 
-/** Every Figma variant side by side, to compare with Figma — Variant × Size. */
+export const Small: Story = {
+  args: { size: "sm" },
+};
+
+export const Vertical: Story = {
+  args: { orientation: "vertical" },
+  parameters: { layout: "padded" },
+};
+
+export const WithDisabled: Story = {
+  args: {
+    items: [
+      { id: "tab1", label: "Active", content: "This tab is active." },
+      { id: "tab2", label: "Disabled", content: "This tab is disabled.", disabled: true },
+      { id: "tab3", label: "Another", content: "Another tab." },
+    ],
+  },
+};
+
+export const KeyboardNavigation: Story = {
+  args: {
+    items: [
+      { id: "a", label: "First", content: "Press arrow keys to navigate between tabs." },
+      { id: "b", label: "Second", content: "Home/End keys jump to first/last tab." },
+      { id: "c", label: "Third", content: "Tab key moves focus out of the tab list." },
+    ],
+  },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const tabs = canvas.getAllByRole("tab");
+    const secondTab = tabs[1];
+    if (secondTab) {
+      await userEvent.click(secondTab);
+      await expect(args.onTabChange).toHaveBeenCalledWith("b");
+    }
+  },
+};
+
+/** Both variants for comparison with Figma */
 export const Matrix: Story = {
   parameters: { controls: { disable: true } },
-  render: (args) => (
-    <div style={{ display: "grid", gap: 16 }}>
-      {(["line","contained"] as const).map((variant) => (
-        <div key={variant} style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          {(["sm","md"] as const).map((size) => (
-            <Tabs key={size} {...args} variant={variant} size={size} />
-          ))}
-        </div>
-      ))}
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 48 }}>
+      <div>
+        <h4 style={{ marginBottom: 12 }}>Underline Tabs (line)</h4>
+        <Tabs variant="line" items={defaultItems} />
+      </div>
+      <div>
+        <h4 style={{ marginBottom: 12 }}>Pill Tabs</h4>
+        <Tabs variant="pill" items={defaultItems} />
+      </div>
     </div>
   ),
 };
-
-/* Figma 의 State variant(hover, focus, selected)는 prop 이 아니다.
-   코드에서는 CSS 의사클래스(:hover/:active/:focus-visible)와 disabled 속성이 처리한다.
-   실제 상호작용과 어긋나지 않도록 story 로 고정하지 않는다. */

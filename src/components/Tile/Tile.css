@@ -1,21 +1,24 @@
-/* Tile — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Tile — Airbnb UI Kit design */
 .ds-tile {
   position: relative;
   display: block;
   box-sizing: border-box;
-  min-width: calc(var(--spacing) * 56);
+  min-width: calc(var(--spacing) * 40);
   padding: calc(var(--spacing) * 4);
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: var(--color-surface-raised);
+  background: var(--color-bg);
   font-family: var(--font-sans);
   font-size: var(--text-body-2);
   line-height: var(--leading-normal);
   color: var(--color-text);
   text-decoration: none;
-  transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
 }
 
+/* ── Clickable and selectable ── */
 .ds-tile--clickable,
 .ds-tile--selectable {
   cursor: pointer;
@@ -23,8 +26,7 @@
 
 .ds-tile--clickable:hover,
 .ds-tile--selectable:hover {
-  border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--color-text);
 }
 
 .ds-tile--clickable:focus-visible,
@@ -34,7 +36,7 @@
   outline-offset: var(--border-width-thick);
 }
 
-/* 선택 표시는 테두리 색 + 체크 표식 두 가지로 — 색만으로 구분하지 않는다. */
+/* ── Selected state ── */
 .ds-tile--selectable {
   padding-right: calc(var(--spacing) * 10);
 }
@@ -48,15 +50,19 @@
   justify-content: center;
   width: calc(var(--spacing) * 5);
   height: calc(var(--spacing) * 5);
-  border: var(--border-width-thin) solid var(--color-border-strong);
+  border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-full);
   color: transparent;
-  background: var(--color-surface-raised);
+  background: var(--color-bg);
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
 }
 
 .ds-tile--selected {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 var(--border-width-thin) var(--color-primary);
+  border-width: var(--border-width-thick);
 }
 
 .ds-tile--selected .ds-tile__check {
@@ -65,6 +71,7 @@
   color: var(--color-on-primary);
 }
 
+/* ── Expandable ── */
 .ds-tile--expandable {
   padding: 0;
 }
@@ -81,6 +88,8 @@
   background: transparent;
   color: inherit;
   font: inherit;
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
   text-align: start;
   cursor: pointer;
 }
@@ -99,14 +108,29 @@
   color: var(--color-text-secondary);
 }
 
+/* ── Disabled ── */
 .ds-tile--disabled,
 .ds-tile--disabled:hover {
   color: var(--color-text-disabled);
   border-color: var(--color-border);
+  background: var(--color-surface);
   box-shadow: none;
   cursor: not-allowed;
 }
 
 .ds-tile__summary:disabled {
   cursor: not-allowed;
+}
+
+/* ── Title and label typography ── */
+.ds-tile__title {
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  color: var(--color-text);
+}
+
+.ds-tile__label {
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
 }

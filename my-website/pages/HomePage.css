@@ -1,0 +1,615 @@
+/* Home Page - Figma Match */
+
+.page-Home {
+  width: 100%;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* Navigation Section - 80px height */
+.page-Home__nav {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: white;
+}
+
+.page-Home__nav-container {
+  width: 100%;
+  max-width: 1440px;
+  height: 80px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.page-Home__nav-title {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 48px;
+  color: #FF385C;
+  margin: 0;
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  transform: translateX(-50%);
+}
+
+.page-Home__nav-logo {
+  position: absolute;
+  right: 16px;
+  top: 24px;
+}
+
+.page-Home__logo-img {
+  width: 102px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* Container */
+.page-Home__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+/* Section Title */
+.page-Home__section-title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 26px;
+  color: #222222;
+  margin: 0 0 24px 0;
+}
+
+/* Hero Section - 377px height with background image */
+.page-Home__hero {
+  width: 100%;
+  height: 377px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-Home__hero-bg {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 1799px;
+  height: 401px;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Hero Login Section - Top Right */
+.page-Home__hero-login {
+  position: absolute;
+  top: 21px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: white;
+  border-radius: 21px;
+  padding: 5px 5px 5px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.page-Home__become-host {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222222;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.page-Home__become-host:hover {
+  text-decoration: underline;
+}
+
+.page-Home__icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  color: #222222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.page-Home__icon-btn:hover {
+  background: #F7F7F7;
+}
+
+.page-Home__menu-btn {
+  border-left: 1px solid #DDDDDD;
+  border-radius: 0;
+  padding-left: 12px;
+  margin-left: 4px;
+}
+
+.page-Home__profile-btn {
+  background: none;
+  border: 1px solid #DDDDDD;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.page-Home__profile-btn:hover {
+  background: #F7F7F7;
+}
+
+.page-Home__hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 0 0 80px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.page-Home__search-bar {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 8px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.page-Home__search-field {
+  flex: 1;
+  padding: 8px 16px;
+  border-right: 1px solid #EBEBEB;
+}
+
+.page-Home__search-field:last-of-type {
+  border-right: none;
+}
+
+.page-Home__search-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #222222;
+  margin-bottom: 4px;
+}
+
+.page-Home__search-field input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #717171;
+  background: transparent;
+}
+
+.page-Home__search-field input::placeholder {
+  color: #717171;
+}
+
+.page-Home__search-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #FF385C;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: 8px;
+  transition: background 0.2s;
+}
+
+.page-Home__search-btn:hover {
+  background: #E31C5F;
+}
+
+/* Your Reservations Section */
+.page-Home__reservations {
+  padding: 32px 0;
+  background: #ffffff;
+}
+
+.page-Home__reservations-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 80px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.page-Home__reservation-card {
+  background: #ffffff;
+  border: 1px solid #EBEBEB;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.page-Home__reservation-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #222222;
+  margin: 0 0 12px 0;
+}
+
+.page-Home__reservation-content {
+  display: flex;
+  gap: 12px;
+}
+
+.page-Home__reservation-image {
+  width: 64px;
+  height: 64px;
+  background: #F7F7F7;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.page-Home__reservation-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.page-Home__reservation-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: #FF385C;
+}
+
+.page-Home__reservation-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222222;
+}
+
+.page-Home__reservation-code {
+  font-size: 12px;
+  color: #717171;
+}
+
+/* Service Tabs with Icons */
+.page-Home__service-tabs {
+  display: flex;
+  gap: 80px;
+  margin: 20px 0;
+}
+
+.page-Home__service-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  width: 60px;
+}
+
+.page-Home__service-tab-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.page-Home__service-tab:hover .page-Home__service-tab-icon {
+  opacity: 0.8;
+}
+
+.page-Home__service-tab--selected .page-Home__service-tab-icon {
+  opacity: 1;
+}
+
+.page-Home__service-tab-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #717171;
+  transition: color 0.2s;
+}
+
+.page-Home__service-tab:hover .page-Home__service-tab-label {
+  color: #222222;
+}
+
+.page-Home__service-tab--selected .page-Home__service-tab-label {
+  color: #222222;
+}
+
+/* Stay in Seoul Section */
+.page-Home__stays {
+  padding: 48px 0;
+}
+
+.page-Home__chips {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.page-Home__cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 303.5px);
+  column-gap: 22px;
+  row-gap: 40px;
+  margin-top: 20px;
+}
+
+.page-Home__stay-card {
+  width: 303.5px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.page-Home__stay-card:hover {
+  transform: translateY(-2px);
+}
+
+.page-Home__card-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 12px;
+}
+
+.page-Home__card-image {
+  width: 100%;
+  height: 100%;
+  background: #F7F7F7;
+  border-radius: 12px;
+}
+
+.page-Home__favorite-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1;
+}
+
+.page-Home__card-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+}
+
+.page-Home__card-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.6;
+}
+
+.page-Home__card-dots span:first-child {
+  opacity: 1;
+}
+
+.page-Home__card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.page-Home__card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.page-Home__card-location {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222222;
+}
+
+.page-Home__card-rating {
+  font-size: 14px;
+  color: #222222;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.page-Home__card-park,
+.page-Home__card-dates {
+  font-size: 14px;
+  color: #717171;
+}
+
+.page-Home__card-price {
+  font-size: 14px;
+  color: #222222;
+  margin-top: 4px;
+}
+
+.page-Home__card-price strong {
+  font-weight: 600;
+}
+
+/* Inspiration Section */
+.page-Home__inspiration {
+  padding: 48px 0;
+  background: #F7F7F7;
+}
+
+.page-Home__inspiration-container {
+  max-width: 1344px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.page-Home__inspiration-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.page-Home__inspiration-item {
+  padding: 8px 0;
+}
+
+.page-Home__inspiration-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.page-Home__inspiration-link:hover {
+  text-decoration: underline;
+}
+
+.page-Home__inspiration-city {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222222;
+}
+
+.page-Home__inspiration-type {
+  font-size: 14px;
+  color: #717171;
+}
+
+.page-Home__show-more {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #222222;
+}
+
+.page-Home__show-more:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+.page-Home__footer {
+  background: #F7F7F7;
+  border-top: 1px solid #DDDDDD;
+  padding: 48px 0;
+}
+
+.page-Home__footer-container {
+  max-width: 1344px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.page-Home__footer-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.page-Home__footer-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.page-Home__footer-heading {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222222;
+  margin: 0 0 16px 0;
+}
+
+.page-Home__footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page-Home__footer-list a {
+  font-size: 14px;
+  color: #222222;
+  text-decoration: none;
+}
+
+.page-Home__footer-list a:hover {
+  text-decoration: underline;
+}
+
+.page-Home__footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid #DDDDDD;
+}
+
+.page-Home__footer-legal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #222222;
+}
+
+.page-Home__footer-legal a {
+  color: #222222;
+  text-decoration: none;
+}
+
+.page-Home__footer-legal a:hover {
+  text-decoration: underline;
+}
+
+.page-Home__footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.page-Home__footer-meta a {
+  font-size: 14px;
+  color: #222222;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.page-Home__footer-meta a:hover {
+  text-decoration: underline;
+}

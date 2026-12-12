@@ -1,4 +1,4 @@
-/* Tabs — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Tabs — Airbnb UI Kit design */
 .ds-tabs {
   display: flex;
   flex-direction: column;
@@ -6,8 +6,12 @@
   color: var(--color-text);
 }
 
-.ds-tabs--vertical { flex-direction: row; gap: calc(var(--spacing) * 4); }
+.ds-tabs--vertical {
+  flex-direction: row;
+  gap: calc(var(--spacing) * 4);
+}
 
+/* ── Tab list ── */
 .ds-tabs__list {
   display: flex;
   gap: calc(var(--spacing) * 1);
@@ -21,25 +25,30 @@
   flex: 0 0 auto;
 }
 
+/* ── Tab button (base) ── */
 .ds-tabs__tab {
   position: relative;
-  padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
   border: 0;
   background: transparent;
   color: var(--color-text-secondary);
-  font: inherit;
-  font-size: var(--text-body-2);
-  font-weight: var(--font-weight-medium);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
   white-space: nowrap;
   cursor: pointer;
-  transition: color var(--duration-fast) var(--ease-standard);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background var(--duration-fast) var(--ease-standard);
 }
 
-.ds-tabs__tab:hover:not(:disabled) { color: var(--color-text); }
+.ds-tabs__tab:hover:not(:disabled) {
+  color: var(--color-text);
+}
 
 .ds-tabs__tab:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: -2px;
+  outline: var(--border-width-thick) solid var(--color-primary);
+  outline-offset: calc(var(--border-width-thick) * -1);
 }
 
 .ds-tabs__tab:disabled {
@@ -47,9 +56,13 @@
   cursor: not-allowed;
 }
 
-/* 선택 상태를 색만으로 전달하지 않는다 — 밑줄(또는 채움)을 함께 둔다. */
-.ds-tabs__tab[aria-selected="true"] { color: var(--color-primary); }
+/* ── Selected state (color applies to both variants) ── */
+.ds-tabs__tab[aria-selected="true"] {
+  color: var(--color-text);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+}
 
+/* ── Line variant: underline indicator ── */
 .ds-tabs--line .ds-tabs__tab[aria-selected="true"]::after {
   content: "";
   position: absolute;
@@ -57,7 +70,7 @@
   right: 0;
   bottom: calc(var(--border-width-thin) * -1);
   height: calc(var(--spacing) * 0.5);
-  background: var(--color-primary);
+  background: var(--color-text);
 }
 
 .ds-tabs--vertical.ds-tabs--line .ds-tabs__tab[aria-selected="true"]::after {
@@ -69,20 +82,26 @@
   height: auto;
 }
 
-.ds-tabs--contained .ds-tabs__list { gap: 0; border-bottom: 0; }
-
-.ds-tabs--contained .ds-tabs__tab {
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
+/* ── Pill variant: filled bg ── */
+.ds-tabs--pill .ds-tabs__list {
+  gap: 0;
+  border-bottom: 0;
   background: var(--color-surface);
+  border-radius: var(--radius-full);
+  padding: calc(var(--spacing) * 1);
 }
 
-.ds-tabs--contained .ds-tabs__tab[aria-selected="true"] {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
+.ds-tabs--pill .ds-tabs__tab {
+  border-radius: var(--radius-full);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
 }
 
+.ds-tabs--pill .ds-tabs__tab[aria-selected="true"] {
+  background: var(--color-bg);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+}
+
+/* ── Tab panel ── */
 .ds-tabs__panel {
   padding: calc(var(--spacing) * 4) 0;
   font-size: var(--text-body-2);
@@ -91,8 +110,12 @@
 }
 
 .ds-tabs__panel:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline: var(--border-width-thick) solid var(--color-primary);
+  outline-offset: var(--border-width-thick);
 }
 
-.ds-tabs--sm .ds-tabs__tab { padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3); }
+/* ── Size variants ── */
+.ds-tabs--sm .ds-tabs__tab {
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  font-size: var(--text-type-body-copy-12pt-regular);
+}

@@ -1,21 +1,317 @@
-/* Card — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
-/* 표면색(surface)이 배경색(bg)과 같을 수 있으므로 경계는 테두리·그림자로 만든다. */
+/* Card — Airbnb UI Kit design */
 .ds-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: calc(var(--spacing) * 2);
-  padding: calc(var(--spacing) * 4);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  border-radius: 12px;
+  overflow: hidden;
   font-family: var(--font-sans);
-  font-size: var(--text-body-2);
-  line-height: var(--leading-normal);
-  background: var(--color-surface-raised);
-  box-shadow: var(--shadow-sm);
-  color: var(--color-text);
+}
+
+.ds-card[role="button"] {
+  cursor: pointer;
 }
 
 .ds-card:focus-visible {
-  outline: var(--border-width-thick) solid var(--color-primary);
-  outline-offset: var(--border-width-thick);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ── Default Card ── */
+.ds-card--default {
+  width: 303px;
+  height: 387px;
+}
+
+.ds-card__image {
+  position: relative;
+  width: 100%;
+  height: 287px;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+
+.ds-card__image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-neutral-06);
+}
+
+.ds-card__image-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-card__heart {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 24px;
+  height: 24px;
+}
+
+.ds-card__ellipses {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 49px;
+  height: 6px;
+}
+
+.ds-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0 0 0;
+}
+
+.ds-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ds-card__location {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 590;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.ds-card__park,
+.ds-card__dates {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-neutral-08);
+}
+
+.ds-card__price-rating {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ds-card__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.ds-card__price {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.ds-card__price-amount {
+  font-weight: 590;
+}
+
+.ds-card__price-unit {
+  font-weight: 400;
+}
+
+/* ── Reservation Card ── */
+.ds-card--reservation {
+  width: 373px;
+  min-height: 532px;
+  border: 1px solid var(--color-border);
+  padding: 24px;
+  box-shadow: var(--shadow-elevation-03);
+}
+
+.ds-card__reservation-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.ds-card__original-price {
+  position: relative;
+}
+
+.ds-card__price-strikethrough {
+  font-size: 22px;
+  font-weight: 590;
+  color: var(--color-text-secondary);
+}
+
+.ds-card__price-strikethrough::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: var(--color-text-secondary);
+}
+
+.ds-card__current-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.ds-card__price-amount-large {
+  font-size: 22px;
+  font-weight: 590;
+  color: var(--color-text);
+}
+
+.ds-card__price-night {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.ds-card__rating-small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.ds-card__dot {
+  color: var(--color-neutral-08);
+}
+
+.ds-card__reviews {
+  color: var(--color-neutral-08);
+}
+
+.ds-card__date-inputs {
+  display: flex;
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.ds-card__date-input {
+  flex: 1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ds-card__date-input--left {
+  border-right: 1px solid var(--color-text-secondary);
+}
+
+.ds-card__date-label {
+  font-size: 10px;
+  font-weight: 590;
+  color: var(--color-text);
+  text-transform: uppercase;
+}
+
+.ds-card__date-value {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-neutral-08);
+}
+
+.ds-card__guests {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 12px 12px 0 0;
+  margin-bottom: -1px;
+}
+
+.ds-card__reserve-button {
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 8px;
+  border: none;
+  background-image: var(--gradient-card-1);
+  color: var(--color-on-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  margin-bottom: 24px;
+}
+
+.ds-card__reserve-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.ds-card__pricing-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ds-card__pricing-image {
+  width: 100%;
+  height: 56px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ds-card__pricing-image svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ds-card__pricing-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+}
+
+.ds-card__pricing-label {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.ds-card__pricing-value {
+  color: var(--color-text);
+}
+
+.ds-card__pricing-value--discount {
+  color: var(--color-success);
+}
+
+.ds-card__pricing-row--total .ds-card__pricing-label {
+  font-weight: 590;
+  text-decoration: none;
+}
+
+.ds-card__pricing-row--total .ds-card__pricing-value {
+  font-weight: 590;
+}
+
+.ds-card__divider {
+  margin: 8px 0;
+}
+
+.ds-card__divider svg {
+  width: 100%;
+  height: 1px;
+}
+
+.ds-card__no-charge {
+  margin: 16px 0 0 78px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-neutral-08);
 }

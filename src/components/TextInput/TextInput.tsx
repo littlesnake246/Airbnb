@@ -5,29 +5,46 @@ import "./TextInput.css";
 export type TextInputSize = "sm" | "md" | "lg";
 
 export interface TextInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
-  /** Figma: Size */
+  /** Input size */
   size?: TextInputSize;
-  /** Figma: Invalid */
+  /** Invalid/error state */
   invalid?: boolean;
+  /** Helper text below the input */
   helperText?: string;
+  /** Label above the input */
   label?: string;
+  /** Icon on the left side of the input */
+  icon?: ReactNode;
   children?: ReactNode;
 }
 
-/**
- * Single-line text input.
- *
- * The ref points to the `<input>`, so form libraries (register) and focus() work as they are.
- * `className` goes on the outer wrapper, which also holds the label and helper text.
- */
 export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function TextInput(
-  { size = "md", invalid = false, helperText, label, className, children, id: idProp, "aria-describedby": describedBy, ...rest },
+  {
+    size = "md",
+    invalid = false,
+    helperText,
+    label,
+    icon,
+    className,
+    children,
+    id: idProp,
+    "aria-describedby": describedBy,
+    ...rest
+  },
   ref,
 ) {
   const autoId = useId();
   const id = idProp ?? autoId;
   const helpId = `${id}-help`;
-  const classes = ["ds-textinput", `ds-textinput--${size}`, className].filter(Boolean).join(" ");
+  const classes = [
+    "ds-textinput",
+    `ds-textinput--${size}`,
+    invalid && "ds-textinput--invalid",
+    icon && "ds-textinput--has-icon",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
   const described = [describedBy, helperText ? helpId : null].filter(Boolean).join(" ") || undefined;
 
   return (
@@ -37,9 +54,22 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
           {label}
         </label>
       ) : null}
-      <input ref={ref} id={id} className="ds-textinput__field" aria-invalid={invalid || undefined} aria-describedby={described} {...rest} />
+      <div className="ds-textinput__wrapper">
+        {icon ? <span className="ds-textinput__icon" aria-hidden="true">{icon}</span> : null}
+        <input
+          ref={ref}
+          id={id}
+          className="ds-textinput__field"
+          aria-invalid={invalid || undefined}
+          aria-describedby={described}
+          {...rest}
+        />
+      </div>
       {helperText ? (
-        <span id={helpId} className={invalid ? "ds-textinput__help ds-textinput__help--invalid" : "ds-textinput__help"}>
+        <span
+          id={helpId}
+          className={invalid ? "ds-textinput__help ds-textinput__help--invalid" : "ds-textinput__help"}
+        >
           {helperText}
         </span>
       ) : null}

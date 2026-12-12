@@ -1,58 +1,145 @@
-/* Button — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Button — Airbnb UI Kit design */
 .ds-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: calc(var(--spacing) * 2);
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 5);
   border: var(--border-width-thin) solid transparent;
   border-radius: var(--radius-md);
   font-family: var(--font-sans);
-  font-size: var(--text-body-1);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--leading-normal);
-  background: var(--color-surface);
-  color: var(--color-text);
-  transition: background var(--duration-fast) var(--ease-standard);
+  font-size: var(--text-type-body-copy-18pt-semibold, 18px);
+  font-weight: 590;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
 }
 
+/* ── Primary ── */
 .ds-button--primary {
   background: var(--color-primary);
   color: var(--color-on-primary);
+  border-color: transparent;
 }
 
+.ds-button--primary:hover:not(:disabled):not([data-loading="true"]) {
+  background: var(--color-primary-hover);
+}
+
+.ds-button--primary:active:not(:disabled):not([data-loading="true"]) {
+  background: var(--color-primary-active);
+}
+
+/* ── Secondary ── */
 .ds-button--secondary {
   background: var(--color-surface-raised);
   color: var(--color-text);
-  border-color: var(--color-border);
+  border-color: transparent;
 }
 
-.ds-button--outline {
-  background: transparent;
-  border-color: var(--color-border-strong);
-  color: var(--color-text);
+.ds-button--secondary:hover:not(:disabled):not([data-loading="true"]) {
+  background: var(--color-border);
 }
 
+.ds-button--secondary:active:not(:disabled):not([data-loading="true"]) {
+  background: var(--color-neutral-04);
+}
+
+/* ── Tertiary ── */
 .ds-button--tertiary {
   background: transparent;
-  border-color: transparent;
   color: var(--color-text);
+  border-color: transparent;
 }
 
-.ds-button--primary:hover:not(:disabled) { background: var(--color-primary-hover); }
-.ds-button--primary:active:not(:disabled) { background: var(--color-primary-active); }
+.ds-button--tertiary:hover:not(:disabled):not([data-loading="true"]) {
+  background: var(--color-surface);
+}
 
-.ds-button--l { min-height: calc(var(--spacing) * 10); }
-.ds-button--m { min-height: calc(var(--spacing) * 8); }
-.ds-button--s { min-height: calc(var(--spacing) * 7); }
+.ds-button--tertiary:active:not(:disabled):not([data-loading="true"]) {
+  background: var(--color-surface-raised);
+}
 
+/* ── Link ── */
+.ds-button--link {
+  background: transparent;
+  color: var(--color-info);
+  border-color: transparent;
+  text-decoration: underline;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.ds-button--link:hover:not(:disabled):not([data-loading="true"]) {
+  color: var(--color-link);
+}
+
+.ds-button--link:active:not(:disabled):not([data-loading="true"]) {
+  color: var(--color-accent-02);
+}
+
+/* ── Sizes ── */
+.ds-button--default {
+  min-height: 47px;
+  font-size: var(--text-type-body-copy-18pt-semibold, 18px);
+}
+
+.ds-button--small {
+  min-height: 40px;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  font-size: var(--text-type-body-copy-12pt-regular, 12px);
+  font-weight: 590;
+}
+
+.ds-button--fullWidth {
+  width: 100%;
+  min-height: 47px;
+}
+
+/* ── Focus ── */
 .ds-button:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
+/* ── Loading ── */
+.ds-button[data-loading="true"] {
+  cursor: wait;
+  position: relative;
+}
+
+.ds-button[data-loading="true"] .ds-button__label {
+  visibility: hidden;
+}
+
+.ds-button__spinner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ds-button-spin 0.6s linear infinite;
+}
+
+@keyframes ds-button-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Disabled ── */
 .ds-button:disabled,
 .ds-button[aria-disabled="true"] {
-  color: var(--color-text-disabled);
+  opacity: 0.4;
   cursor: not-allowed;
+}
+
+/* ── Label wrapper ── */
+.ds-button__label {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
 }

@@ -1,0 +1,112 @@
+/* Review — Airbnb UI Kit design */
+.ds-review {
+  display: flex;
+  gap: calc(var(--spacing) * 4);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+/* ── Avatar ── */
+.ds-review__avatar {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 12);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.ds-review__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Content ── */
+.ds-review__content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Header (name + date) ── */
+.ds-review__header {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--spacing) * 2);
+  margin-bottom: calc(var(--spacing) * 1);
+}
+
+.ds-review__name {
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  color: var(--color-text);
+}
+
+.ds-review__date {
+  font-size: var(--text-body-2);
+  color: var(--color-text-secondary);
+}
+
+/* ── Rating (stars) ── */
+.ds-review__rating {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 0.5);
+  margin-bottom: calc(var(--spacing) * 2);
+}
+
+.ds-review__star {
+  width: calc(var(--spacing) * 3);
+  height: calc(var(--spacing) * 3);
+  color: var(--color-text);
+}
+
+.ds-review__star--filled {
+  color: var(--color-text);
+}
+
+.ds-review__star--empty {
+  color: var(--color-border);
+}
+
+/* ── Title ── */
+.ds-review__title {
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  color: var(--color-text);
+  margin: 0 0 calc(var(--spacing) * 1);
+}
+
+/* ── Body text ── */
+.ds-review__body {
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* ── Divider (for lists) ── */
+.ds-review + .ds-review {
+  padding-top: calc(var(--spacing) * 4);
+  border-top: var(--border-width-thin) solid var(--color-border);
+}
+
+/* ── Compact variant (horizontal layout) ── */
+.ds-review--compact {
+  align-items: center;
+}
+
+.ds-review--compact .ds-review__avatar {
+  width: calc(var(--spacing) * 10);
+  height: calc(var(--spacing) * 10);
+}
+
+.ds-review--compact .ds-review__header {
+  margin-bottom: 0;
+}
+
+.ds-review--compact .ds-review__rating {
+  margin-bottom: 0;
+  margin-left: auto;
+}

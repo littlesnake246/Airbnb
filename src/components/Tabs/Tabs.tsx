@@ -3,7 +3,7 @@ import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
 import "./Tabs.css";
 import { useText } from "../../lib/i18n";
 
-export type TabsVariant = "line" | "contained";
+export type TabsVariant = "line" | "pill";
 export type TabsSize = "sm" | "md";
 export type TabsOrientation = "horizontal" | "vertical";
 

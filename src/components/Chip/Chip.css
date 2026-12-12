@@ -1,0 +1,75 @@
+/* Chip — Airbnb UI Kit design */
+.ds-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 1.5);
+  height: calc(var(--spacing) * 10);
+  padding: 0 calc(var(--spacing) * 4);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  line-height: 1;
+  color: var(--color-text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+/* ── Compact size (Map Chips) ── */
+.ds-chip--compact {
+  height: calc(var(--spacing) * 7);
+  padding: 0 calc(var(--spacing) * 3);
+  font-size: var(--text-type-body-copy-12pt-regular);
+}
+
+/* ── Hover state ── */
+.ds-chip:hover:not(:disabled):not([aria-pressed="true"]) {
+  background: var(--color-surface);
+}
+
+/* ── Selected state ── */
+.ds-chip[aria-pressed="true"] {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.ds-chip[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--color-neutral-08);
+  border-color: var(--color-neutral-08);
+}
+
+/* ── Focus state ── */
+.ds-chip:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-primary);
+  outline-offset: var(--border-width-thick);
+}
+
+/* ── Disabled state ── */
+.ds-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Icon ── */
+.ds-chip__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-chip__icon svg {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+
+.ds-chip--compact .ds-chip__icon svg {
+  width: calc(var(--spacing) * 3.5);
+  height: calc(var(--spacing) * 3.5);
+}

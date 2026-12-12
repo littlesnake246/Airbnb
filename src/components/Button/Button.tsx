@@ -2,37 +2,53 @@ import { forwardRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import "./Button.css";
 
-export type ButtonVariant = "primary" | "secondary" | "outline" | "tertiary";
-export type ButtonSize = "l" | "m" | "s";
+export type ButtonVariant = "primary" | "secondary" | "tertiary" | "link";
+export type ButtonSize = "default" | "small" | "fullWidth";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Figma: Type */
+  /** Visual style variant */
   variant?: ButtonVariant;
-  /** Figma: Size */
+  /** Button size */
   size?: ButtonSize;
-  /** Figma: Has icon */
-  hasIcon?: boolean;
+  /** Shows loading spinner and prevents clicks */
+  loading?: boolean;
   children?: ReactNode;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = "primary", size = "m", hasIcon = false, className, children, type = "button", ...rest },
+  {
+    variant = "primary",
+    size = "default",
+    loading = false,
+    className,
+    children,
+    type = "button",
+    disabled,
+    ...rest
+  },
   ref,
 ) {
   const classes = [
     "ds-button",
     `ds-button--${variant}`,
     `ds-button--${size}`,
-    hasIcon && "ds-button--hasicon",
     className,
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    // type 기본값이 submit 이면 form 안의 모든 버튼이 제출 버튼이 된다.
-    <button ref={ref} type={type} className={classes} data-testid="ds-button" {...rest}>
-      {children}
+    <button
+      ref={ref}
+      type={type}
+      className={classes}
+      data-testid="ds-button"
+      disabled={disabled || loading}
+      data-loading={loading || undefined}
+      {...rest}
+    >
+      {loading && <span className="ds-button__spinner" aria-hidden="true" />}
+      <span className="ds-button__label">{children}</span>
     </button>
   );
 });

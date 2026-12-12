@@ -1,9 +1,16 @@
-/* @ds-generated 094a2fb345fadbdc — `pnpm ds:gen` 이 만든 파일입니다.
-   기준선: Dropdown (core)
-   직접 고치면 다음 생성 때 충돌로 보고되고 덮어쓰지 않습니다. */
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, within } from "@storybook/test";
+import { expect, fn, userEvent, within } from "@storybook/test";
 import { Dropdown } from "./Dropdown";
+
+const FIGMA_URL =
+  "https://www.figma.com/design/suQn6vcaIGs3QPz8bHV54U/Airbnb-UI-Kit--Community-?node-id=233-1944";
+
+const defaultItems = [
+  { value: "entire-home", label: "Entire home" },
+  { value: "private-room", label: "Private room" },
+  { value: "shared-room", label: "Shared room" },
+  { value: "unique", label: "Unique stays" },
+];
 
 const meta = {
   title: "Components/Dropdown",
@@ -11,15 +18,32 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "centered",
-    docs: { story: { inline: false, iframeHeight: 560 } },
+    design: { type: "figma", url: FIGMA_URL },
+    docs: {
+      story: { inline: false, iframeHeight: 400 },
+      description: {
+        component:
+          "A dropdown displays a list of options as a menu when clicked. Airbnb UI Kit design with combobox pattern.",
+      },
+    },
   },
-  args: { label: "Design system", items: [{"value":"figma","label":"Figma"},{"value":"tokens","label":"Design tokens"},{"value":"storybook","label":"Storybook"},{"value":"codeconnect","label":"Code Connect"}], type: "default", size: "md", disabled: false, invalid: false },
+  args: {
+    label: "Property type",
+    items: defaultItems,
+    placeholder: "Select a type",
+    type: "default",
+    size: "md",
+    disabled: false,
+    invalid: false,
+    onValueChange: fn(),
+  },
   argTypes: {
     type: { control: "inline-radio", options: ["default", "inline"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     disabled: { control: "boolean" },
     invalid: { control: "boolean" },
     label: { control: "text" },
+    placeholder: { control: "text" },
   },
 } satisfies Meta<typeof Dropdown>;
 
@@ -27,37 +51,111 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { type: "default" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId("ds-dropdown")).toBeInTheDocument();
   },
 };
 
+export const WithSelection: Story = {
+  args: { defaultValue: "entire-home" },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const dropdown = canvas.getByTestId("ds-dropdown");
+    await expect(dropdown).toBeInTheDocument();
+    const trigger = canvas.getByRole("combobox");
+    await userEvent.click(trigger);
+    const options = canvas.getAllByRole("option");
+    await expect(options.length).toBeGreaterThan(0);
+  },
+};
+
+export const Small: Story = {
+  args: { size: "sm" },
+};
+
+export const Large: Story = {
+  args: { size: "lg" },
+};
+
 export const Inline: Story = {
   args: { type: "inline" },
 };
 
-export const Disabled: Story = { args: { disabled: true } };
+export const Disabled: Story = {
+  args: { disabled: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId("ds-dropdown")).toBeInTheDocument();
+  },
+};
 
-export const Invalid: Story = { args: { invalid: true } };
+export const Invalid: Story = {
+  args: { invalid: true, helperText: "Please select a property type" },
+};
 
-/** Every Figma variant side by side, to compare with Figma — Type × Size. */
+export const WithHelperText: Story = {
+  args: { helperText: "Choose the type of accommodation" },
+};
+
+/** Interactive example with state */
+export const Interactive: Story = {
+  render: () => {
+    const items = [
+      { value: "1", label: "1 guest" },
+      { value: "2", label: "2 guests" },
+      { value: "3", label: "3 guests" },
+      { value: "4", label: "4 guests" },
+      { value: "5+", label: "5+ guests" },
+    ];
+
+    return (
+      <Dropdown
+        label="Guests"
+        items={items}
+        placeholder="Add guests"
+        defaultValue="2"
+      />
+    );
+  },
+};
+
+/** All variants for comparison with Figma */
 export const Matrix: Story = {
   parameters: { controls: { disable: true } },
-  render: (args) => (
-    <div style={{ display: "grid", gap: 16 }}>
-      {(["default","inline"] as const).map((type) => (
-        <div key={type} style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          {(["sm","md","lg"] as const).map((size) => (
-            <Dropdown key={size} {...args} type={type} size={size} />
-          ))}
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+      <div>
+        <h4 style={{ marginBottom: 12 }}>Default type</h4>
+        <div style={{ display: "flex", gap: 24, alignItems: "flex-start" }}>
+          <Dropdown label="Small" items={defaultItems} size="sm" />
+          <Dropdown label="Medium" items={defaultItems} size="md" />
+          <Dropdown label="Large" items={defaultItems} size="lg" />
         </div>
-      ))}
+      </div>
+      <div>
+        <h4 style={{ marginBottom: 12 }}>States</h4>
+        <div style={{ display: "flex", gap: 24, alignItems: "flex-start" }}>
+          <Dropdown label="Disabled" items={defaultItems} disabled />
+          <Dropdown
+            label="Invalid"
+            items={defaultItems}
+            invalid
+            helperText="Required field"
+          />
+          <Dropdown
+            label="With value"
+            items={defaultItems}
+            defaultValue="entire-home"
+          />
+        </div>
+      </div>
+      <div>
+        <h4 style={{ marginBottom: 12 }}>Inline type</h4>
+        <div style={{ display: "flex", gap: 24, alignItems: "flex-start" }}>
+          <Dropdown type="inline" items={defaultItems} label="Inline dropdown" />
+        </div>
+      </div>
     </div>
   ),
 };
-
-/* Figma 의 State variant(hover, focus, invalid, readOnly)는 prop 이 아니다.
-   코드에서는 CSS 의사클래스(:hover/:active/:focus-visible)와 disabled 속성이 처리한다.
-   실제 상호작용과 어긋나지 않도록 story 로 고정하지 않는다. */

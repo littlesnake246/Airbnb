@@ -1,7 +1,1 @@
-{
-  "schema_version": 1,
-  "entry": null,
-  "title": null,
-  "locale": "en",
-  "routes": []
-}
+{"schema_version":2,"title":"Airbnb","locale":"en","pages":[{"name":"Home","path":"/","entry":"my-website/pages/HomePage.tsx","title":"Home · Airbnb"},{"name":"Listing","path":"/listing","entry":"my-website/pages/ListingPage.tsx","title":"Listing · Airbnb"}],"routes":["/","/listing"]}

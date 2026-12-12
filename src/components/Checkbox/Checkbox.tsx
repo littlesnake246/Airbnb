@@ -3,25 +3,31 @@ import type { InputHTMLAttributes, ReactNode } from "react";
 import { assignRefs } from "../../lib/refs";
 import "./Checkbox.css";
 
-export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
-  /** Figma: Indeterminate */
+export type CheckboxSize = "default" | "large";
+
+export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {
+  /** Indeterminate state (third state) */
   indeterminate?: boolean;
-  /** Figma: Invalid */
+  /** Invalid/error state */
   invalid?: boolean;
-  /** The text shown next to the box. If it is not given, children is used instead. */
+  /** Checkbox size */
+  size?: CheckboxSize;
+  /** The text shown next to the box */
   label?: string;
   children?: ReactNode;
 }
 
-/**
- * A checkbox for turning one option on or off.
- *
- * Uses the native `input[type=checkbox]` — the browser takes care of the keyboard (Space), form submission and what screen readers announce.
- * The ref points to the input (so a form library's register attaches to it directly).
- * `indeterminate` is a DOM property, not an HTML attribute, so it is set in an effect.
- */
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
-  { indeterminate = false, invalid = false, label, className, children, id: idProp, ...rest },
+  {
+    indeterminate = false,
+    invalid = false,
+    size = "default",
+    label,
+    className,
+    children,
+    id: idProp,
+    ...rest
+  },
   ref,
 ) {
   const autoId = useId();
@@ -33,10 +39,18 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
     if (input.current) input.current.indeterminate = indeterminate;
   }, [indeterminate]);
 
-  const classes = ["ds-checkbox", invalid && "ds-checkbox--invalid", className].filter(Boolean).join(" ");
+  const classes = [
+    "ds-checkbox",
+    size === "large" && "ds-checkbox--large",
+    indeterminate && "ds-checkbox--indeterminate",
+    invalid && "ds-checkbox--invalid",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <div className={classes} data-testid="ds-checkbox">
+    <label className={classes} data-testid="ds-checkbox">
       <input
         ref={assignRefs(ref, input)}
         id={id}
@@ -45,11 +59,13 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
         aria-invalid={invalid || undefined}
         {...rest}
       />
-      {text ? (
-        <label className="ds-checkbox__label" htmlFor={id}>
-          {text}
-        </label>
-      ) : null}
-    </div>
+      <span className="ds-checkbox__box" aria-hidden="true">
+        <svg className="ds-checkbox__check" viewBox="0 0 14 14">
+          <polyline points="2.5 7 5.5 10 11.5 4" />
+        </svg>
+        <span className="ds-checkbox__dash" />
+      </span>
+      {text ? <span className="ds-checkbox__label">{text}</span> : null}
+    </label>
   );
 });

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "$comment": "학생 승인 글자 계획의 선택. 원시값은 Figma 원본에서 재검증함. AI 직접 수정 금지.",
+  "typography_hash": "8f03308cf01577632e150c8b2ce77e60d25d6fa756583d83db97c9cbd1e44832",
+  "base_hash": "0bbe81e2de29142dbda4ea833da4fd3e452fc54203abd0f1c05b2b1e36273fac",
+  "plan_hash": "0cf00641d13eff365c15492e03372a0d2f1cccd93f60d79ecf60d4818f42de3f",
+  "revision": 2,
+  "source_url": "https://www.figma.com/design/suQn6vcaIGs3QPz8bHV54U/?node-id=245-3518",
+  "selections": [
+    {
+      "token": "--font-sans",
+      "style": "Body Copy/12pt Regular",
+      "field": "family",
+      "raw": "SF Pro",
+      "confirmation": "-",
+      "reason": "Main font for all parts and pages, replacing system-ui fallback"
+    },
+    {
+      "token": "--leading-normal",
+      "style": "Body Copy/12pt Regular",
+      "field": "lineHeight",
+      "raw": "100",
+      "confirmation": "percent",
+      "reason": "Student confirmed line-height 100 means 100%"
+    },
+    {
+      "token": "--leading-tight",
+      "style": "Body Copy/18pt Semibold",
+      "field": "lineHeight",
+      "raw": "100",
+      "confirmation": "percent",
+      "reason": "Student confirmed line-height 100 means 100%"
+    }
+  ]
+}

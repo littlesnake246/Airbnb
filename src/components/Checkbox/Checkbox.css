@@ -1,45 +1,152 @@
-/* Checkbox — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Checkbox — Airbnb UI Kit design */
 .ds-checkbox {
   display: inline-flex;
   align-items: center;
-  gap: calc(var(--spacing) * 2);
+  gap: calc(var(--spacing) * 3);
   font-family: var(--font-sans);
-  font-size: var(--text-body-2);
-  line-height: var(--leading-normal);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
   color: var(--color-text);
+  cursor: pointer;
 }
 
-/* 네이티브 상자를 그대로 쓰고 색만 토큰으로 맞춘다. 상자를 새로 그리면 고대비 모드에서 사라진다. */
+/* Hide native input but keep accessible */
 .ds-checkbox__field {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Custom checkbox box */
+.ds-checkbox__box {
   flex: none;
-  width: calc(var(--spacing) * 4);
-  height: calc(var(--spacing) * 4);
-  margin: 0;
-  accent-color: var(--color-primary);
-  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: 4px;
+  background: var(--color-bg);
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
 }
 
-.ds-checkbox__field:focus-visible {
-  outline: var(--border-width-thick) solid var(--color-primary);
-  outline-offset: var(--border-width-thick);
+.ds-checkbox--large .ds-checkbox__box {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
 }
 
-.ds-checkbox__label {
-  cursor: pointer;
+/* Checkmark SVG */
+.ds-checkbox__check {
+  width: 14px;
+  height: 14px;
+  stroke: var(--color-on-primary);
+  stroke-width: 3;
+  fill: none;
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
 }
 
-.ds-checkbox__field:disabled,
-.ds-checkbox__field:disabled + .ds-checkbox__label {
+.ds-checkbox--large .ds-checkbox__check {
+  width: 18px;
+  height: 18px;
+}
+
+/* Indeterminate dash */
+.ds-checkbox__dash {
+  width: 12px;
+  height: 2px;
+  background: var(--color-on-primary);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.ds-checkbox--large .ds-checkbox__dash {
+  width: 16px;
+}
+
+/* Checked state */
+.ds-checkbox__field:checked + .ds-checkbox__box {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.ds-checkbox__field:checked + .ds-checkbox__box .ds-checkbox__check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Indeterminate state */
+.ds-checkbox--indeterminate .ds-checkbox__box {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.ds-checkbox--indeterminate .ds-checkbox__box .ds-checkbox__dash {
+  opacity: 1;
+}
+
+/* Hover state */
+.ds-checkbox:hover .ds-checkbox__box {
+  border-color: var(--color-neutral-08);
+}
+
+.ds-checkbox:hover .ds-checkbox__field:checked + .ds-checkbox__box {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+/* Focus state */
+.ds-checkbox__field:focus-visible + .ds-checkbox__box {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Disabled state */
+.ds-checkbox__field:disabled ~ .ds-checkbox__box {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+
+.ds-checkbox__field:disabled:checked + .ds-checkbox__box {
+  background: var(--color-border-strong);
+  border-color: var(--color-border-strong);
+}
+
+.ds-checkbox__field:disabled ~ .ds-checkbox__label {
   color: var(--color-text-disabled);
   cursor: not-allowed;
 }
 
-/* 오류는 색만이 아니라 테두리 선으로도 구분된다. */
-.ds-checkbox--invalid .ds-checkbox__field {
-  outline: var(--border-width-thin) solid var(--color-danger);
-  outline-offset: var(--border-width-thin);
+.ds-checkbox:has(.ds-checkbox__field:disabled) {
+  cursor: not-allowed;
+}
+
+/* Invalid state */
+.ds-checkbox--invalid .ds-checkbox__box {
+  border-color: var(--color-danger);
 }
 
 .ds-checkbox--invalid .ds-checkbox__label {
   color: var(--color-danger);
+}
+
+/* Label */
+.ds-checkbox__label {
+  cursor: pointer;
+  user-select: none;
 }

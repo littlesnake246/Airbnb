@@ -9,8 +9,11 @@ const behaviorHashKeys = ["codeHash", "cssHash", "dependencyHash"];
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const sorted = (items) => [...items].sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
 const oneLine = (text) => String(text).replace(/\s+/g, " ").trim();
-const read = (path) => readFileSync(path, "utf8");
-const local = (root, path) => path === root || path.startsWith(root + sep);
+// Windows git 이 CRLF 로 되돌린 파일도 같은 내용으로 읽는다(LF 파일은 그대로).
+const read = (path) => readFileSync(path, "utf8").replace(/\r\n/g, "\n");
+// TypeScript 는 Windows 에서도 "C:/…" 처럼 "/" 경로를 돌려준다. 비교 전에 이 컴퓨터의 경로 형식으로 맞춘다.
+const local = (root, path) => { const p = resolve(path); return p === root || p.startsWith(root + sep); };
+const inNodeModules = (path) => /[\\/]node_modules[\\/]/.test(path);
 const slash = (path) => path.split(sep).join("/");
 const digestFiles = (root, paths) => hash(JSON.stringify(sorted(paths).map((p) => [slash(relative(root, p)), read(p)])));
 
@@ -149,7 +152,7 @@ export async function buildCatalog(root, { typescriptLoader = loadCatalogTypescr
   };
   const resolveImport = (from, spec) => {
     const module = ts.resolveModuleName(spec, from, options, ts.sys).resolvedModule;
-    if (module && local(root, module.resolvedFileName) && !module.resolvedFileName.includes(`${sep}node_modules${sep}`)) return module.resolvedFileName;
+    if (module && local(root, module.resolvedFileName) && !inNodeModules(module.resolvedFileName)) return resolve(module.resolvedFileName);
     const asset = resolve(dirname(from), spec);
     if ((spec.startsWith(".") || from.endsWith(".css")) && existsSync(asset) && local(root, asset)) return asset;
     return null;
@@ -162,7 +165,8 @@ export async function buildCatalog(root, { typescriptLoader = loadCatalogTypescr
       if (found) visit(found);
       else if (spec.startsWith(".") || spec.startsWith("@/")) problems.push(`Cannot resolve imported file: ${slash(relative(root, path))} → ${spec}`);
     };
-    const visit = (path) => {
+    const visit = (found) => {
+      const path = resolve(found); // 같은 파일이 "/" 와 "\" 두 이름으로 두 번 해시되지 않게 한다.
       if (files.has(path)) return;
       files.add(path);
       if (path.endsWith(".css")) {
@@ -223,7 +227,7 @@ export async function buildCatalog(root, { typescriptLoader = loadCatalogTypescr
           const name = target.getText().split(".").pop();
           const symbol = symbolAt(target);
           const declarations = symbol?.declarations ?? [];
-          const defs = declarations.filter((d) => local(root, d.getSourceFile().fileName) && !d.getSourceFile().fileName.includes(`${sep}node_modules${sep}`));
+          const defs = declarations.filter((d) => local(root, d.getSourceFile().fileName) && !inNodeModules(d.getSourceFile().fileName));
           if (reactDeclaration(symbol) && (reactNames.has(name) || /^(?:\w*HTMLAttributes|HTMLAttributes|SVGProps)$/.test(name))) {
             // React의 네이티브 속성/이벤트는 공통 상속 계약으로 표시하고 확장하지 않는다.
           } else if (declarations.length && !defs.length && globals.has(name) && declarations.some((d) => /[/\\]typescript[/\\]lib[/\\]lib\./.test(d.getSourceFile().fileName))) {
@@ -300,7 +304,7 @@ export async function buildCatalog(root, { typescriptLoader = loadCatalogTypescr
             row.native.push(print(node)); inspectType(node); return;
           }
           const def = symbol?.declarations?.find((d) => ts.isInterfaceDeclaration(d) || ts.isTypeAliasDeclaration(d));
-          if (!def || !local(root, def.getSourceFile().fileName) || def.getSourceFile().fileName.includes(`${sep}node_modules${sep}`)) { fail(`unsupported props declaration: ${print(node)}`); return; }
+          if (!def || !local(root, def.getSourceFile().fileName) || inNodeModules(def.getSourceFile().fileName)) { fail(`unsupported props declaration: ${print(node)}`); return; }
           if (seen.has(def)) { fail("props inherit from each other in a loop"); return; }
           const next = new Set([...seen, def]);
           typeFiles.add(def.getSourceFile().fileName);
